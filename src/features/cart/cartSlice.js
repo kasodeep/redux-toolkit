@@ -4,6 +4,10 @@ import cartItems from '../../cartItems';
 const url = 'https://course-api.com/react-useReducer-cart-project';
 
 export const getCartItems = createAsyncThunk('cart/getCartItems', (arg, thunkAPI) => {
+
+    thunkAPI.getState();
+    // thunkAPI.dispatch({ type: 'cart/setLoading' });
+
     return fetch(url)
         .then((resp) => resp.json())
         .catch((err) => console.log(error));
